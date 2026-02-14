@@ -20,7 +20,7 @@ class App extends StatelessWidget {
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-    home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    home: const MainScreen(),
     );
   }
 }

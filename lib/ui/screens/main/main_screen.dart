@@ -1,52 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:repository_template/common/l10n/app_localizations.dart';
+import 'package:repository_template/common/typography/app_typography.dart';
+import 'package:repository_template/ui/screens/todo/todo_screen.dart';
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
+class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context).textTheme;
-    final locale = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
-      body: Center(
+      appBar: AppBar(title: Text('Todo list', style: AppTypography.bold16)),
+      body: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: .center,
           children: [
-            Text(locale.test),
-            Text(
-              '$_counter',
-              style: theme.headlineMedium?.copyWith(
-                fontSize: 40,
-                fontWeight: FontWeight.bold,
-                color: Colors.greenAccent,
+            InkWell(
+              onTap: ()=>Navigator.of(context).push(MaterialPageRoute(builder: (_)=>TodoInfoScreen(),),),
+              child: ListTile(
+                leading: Checkbox(value: false, onChanged: (value) => print(value)),
+                title: Text('Example todo', style: AppTypography.regular14),
               ),
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
   }
