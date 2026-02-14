@@ -16,5 +16,6 @@ abstract class AppTypography {
     fontFamily: _fontName,
     fontSize: 16,
     color: AppColors.white,
+    fontWeight: FontWeight.w700
   );
 }
